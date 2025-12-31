@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { redis, REDIS_KEYS } from "@/app/lib/redis";
+import { getRedis, REDIS_KEYS } from "@/app/lib/redis";
 import { TILES } from "@/app/data/tiles";
 import { Reservation } from "@/app/types/tiles";
 
@@ -28,6 +28,7 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
       );
     }
 
+    const redis = getRedis();
     const existing = await redis.hget<Reservation>(REDIS_KEYS.TILES, id);
 
     if (existing) {
@@ -70,6 +71,7 @@ export async function DELETE(_request: NextRequest, { params }: RouteParams) {
       );
     }
 
+    const redis = getRedis();
     const deleted = await redis.hdel(REDIS_KEYS.TILES, id);
 
     if (deleted === 0) {

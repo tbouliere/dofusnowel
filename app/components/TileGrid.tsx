@@ -14,7 +14,7 @@ export default function TileGrid({ tiles, onTileClick }: TileGridProps) {
     tiles.find((t) => t.gridPosition.row === row && t.gridPosition.col === col);
 
   return (
-    <div className="w-full max-w-2xl mx-auto space-y-4">
+    <div className="w-full max-w-2xl mx-auto flex flex-col-reverse gap-4">
       {/* Row 0: Was Mages */}
       <div className="flex justify-center gap-2">
         {[0, 1, 2].map((col) => {

@@ -1,9 +1,13 @@
 import { Redis } from "@upstash/redis";
 
-export const redis = new Redis({
-  url: process.env.UPSTASH_REDIS_REST_URL!,
-  token: process.env.UPSTASH_REDIS_REST_TOKEN!,
-});
+let redis: Redis | null = null;
+
+export const getRedis = () => {
+  if (!redis) {
+    redis = Redis.fromEnv();
+  }
+  return redis;
+};
 
 export const REDIS_KEYS = {
   TILES: "nowel:tiles",

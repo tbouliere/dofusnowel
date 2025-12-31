@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server";
-import { redis, REDIS_KEYS } from "@/app/lib/redis";
+import { getRedis, REDIS_KEYS } from "@/app/lib/redis";
 import { TILES } from "@/app/data/tiles";
 import { TileState, TilesResponse, Reservation } from "@/app/types/tiles";
 
 export async function GET() {
   try {
+    const redis = getRedis();
     const reservations = await redis.hgetall<Record<string, Reservation>>(REDIS_KEYS.TILES);
 
     const tiles: TileState[] = TILES.map((tile) => {
@@ -36,6 +37,7 @@ export async function GET() {
 
 export async function DELETE() {
   try {
+    const redis = getRedis();
     await redis.del(REDIS_KEYS.TILES);
 
     return NextResponse.json({ success: true, message: "Toutes les réservations ont été supprimées" });
