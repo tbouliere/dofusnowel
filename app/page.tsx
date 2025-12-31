@@ -93,14 +93,6 @@ export default function Home() {
           {/* Sidebar */}
           <div className="space-y-4">
             <Legend />
-
-            {/* Reset button */}
-            <button
-              onClick={() => setShowResetConfirm(true)}
-              className="w-full py-2 px-4 bg-red-900/50 border border-red-700 text-red-400 rounded-lg hover:bg-red-900 transition-colors"
-            >
-              Réinitialiser toutes les dalles
-            </button>
           </div>
         </div>
 
